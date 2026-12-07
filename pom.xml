@@ -253,6 +253,7 @@
         <module>jiron-modules</module>
         <module>jiron-api</module>
         <module>jiron-common</module>
+        <module>jiron-ui</module>
     </modules>
     <packaging>pom</packaging>
 
