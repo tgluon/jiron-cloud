@@ -7,7 +7,7 @@ import com.jiron.common.core.constant.CacheConstants;
 import com.jiron.common.core.utils.SpringUtils;
 import com.jiron.common.core.utils.StringUtils;
 import com.jiron.common.redis.service.RedisService;
-import com.jiron.system.api.domain.SysDictData;
+import com.jiron.system.domain.SysDictData;
 
 /**
  * 字典工具类
@@ -22,9 +22,9 @@ public class DictUtils
      * @param key 参数键
      * @param dictDatas 字典数据列表
      */
-    public static void setDictCache(String key, List<SysDictData> dictDatas)
-    {
-        SpringUtils.getBean(RedisService.class).setCacheObject(getCacheKey(key), dictDatas);
+    public static void setDictCache(String key, List<SysDictData> dictDatas) {
+        String cacheKey = getCacheKey(key);
+        SpringUtils.getBean(RedisService.class).setCacheList(cacheKey, dictDatas);
     }
 
     /**

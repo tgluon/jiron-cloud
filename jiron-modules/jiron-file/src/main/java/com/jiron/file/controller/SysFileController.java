@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import com.jiron.common.core.domain.R;
 import com.jiron.common.core.utils.file.FileUtils;
-import com.jiron.system.api.domain.SysFile;
+import com.jiron.system.domain.SysFile;
 
 /**
  * 文件请求处理

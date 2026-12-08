@@ -37,6 +37,8 @@
         <minio.version>8.2.2</minio.version>
         <poi.version>4.1.2</poi.version>
         <transmittable-thread-local.version>2.14.4</transmittable-thread-local.version>
+        <mybatis-plus-boot-starter.version>3.5.7</mybatis-plus-boot-starter.version>
+        <druid-spring-boot-starter.version>1.2.23</druid-spring-boot-starter.version>
     </properties>
 
     <!-- 依赖声明 -->
@@ -242,7 +244,17 @@
                 <artifactId>jiron-common-translation</artifactId>
                 <version>${jiron.version}</version>
             </dependency>
-
+            <!-- mybatis-plus -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-boot-starter</artifactId>
+                <version>${mybatis-plus-boot-starter.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>druid-spring-boot-starter</artifactId>
+                <version>${druid-spring-boot-starter.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -251,9 +263,11 @@
         <module>jiron-gateway</module>
         <module>jiron-visual</module>
         <module>jiron-modules</module>
-        <module>jiron-api</module>
+        <module>jiron-api-system</module>
+        <module>jiron-api-dolphinscheduler</module>
         <module>jiron-common</module>
         <module>jiron-ui</module>
+
     </modules>
     <packaging>pom</packaging>
 

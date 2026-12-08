@@ -5,7 +5,7 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import com.jiron.common.core.constant.SecurityConstants;
 import com.jiron.system.api.RemoteLogService;
-import com.jiron.system.api.domain.SysOperLog;
+import com.jiron.system.domain.SysOperLog;
 
 /**
  * 异步调用日志服务

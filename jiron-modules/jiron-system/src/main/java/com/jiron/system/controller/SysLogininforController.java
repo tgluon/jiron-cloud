@@ -20,7 +20,7 @@ import com.jiron.common.log.enums.BusinessType;
 import com.jiron.common.redis.service.RedisService;
 import com.jiron.common.security.annotation.InnerAuth;
 import com.jiron.common.security.annotation.RequiresPermissions;
-import com.jiron.system.api.domain.SysLogininfor;
+import com.jiron.system.domain.SysLogininfor;
 import com.jiron.system.service.ISysLogininforService;
 
 /**

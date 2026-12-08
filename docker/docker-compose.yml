@@ -1,43 +1,73 @@
 version : '3.8'
 services:
   jiron-nacos:
+    image: nacos/nacos-server:v3.1.1
     container_name: jiron-nacos
-    image: nacos/nacos-server
-    build:
-      context: ./nacos
+    restart: always
+    privileged: true
     environment:
       - MODE=standalone
+      # 端口配置（3.x核心变更）
+      - NACOS_APPLICATION_PORT=8848  # 客户端SDK通信端口
+      - NACOS_CONSOLE_PORT=8080        # 控制台Web端口
+      - SERVER_SERVLET_CONTEXT_PATH=/nacos
+      # JVM内存（3.x最低1G）
+      - JVM_XMS=1024m
+      - JVM_XMX=1024m
+      - JVM_XMN=512m
+      # MySQL连接（替换为你的MySQL地址）
+      - SPRING_DATASOURCE_PLATFORM=mysql
+      - MYSQL_SERVICE_HOST=${MYSQL_HOST}
+      - MYSQL_SERVICE_PORT=${MYSQL_PORT}
+      - MYSQL_SERVICE_DB_NAME=${MYSQL_NACOS_DATABASE}
+      - MYSQL_SERVICE_USER=${MYSQL_USER}
+      - MYSQL_SERVICE_PASSWORD=${MYSQL_PASSWORD}
+      - MYSQL_SERVICE_DB_PARAM=characterEncoding=utf8&connectTimeout=1000&socketTimeout=3000&autoReconnect=true&useUnicode=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      # 鉴权配置（3.x必填）
+      - NACOS_AUTH_ENABLE=true
+      - NACOS_AUTH_TOKEN=U2VjcmV0S2V5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5
+      - NACOS_AUTH_IDENTITY_KEY=ServerIdentityKey0123
+      - NACOS_AUTH_IDENTITY_VALUE=ServerIdentityValue456789
+      # 关闭自动迁移（避坑）
+      - NACOS_CONFIG_MIGRATE_ENABLE=false
+    ports:
+      - "8080:8080"   # 控制台
+      - "8848:8848"   # 客户端
+      - "8849:8849"
+      - "9848:9848"
+      - "9849:9849"
+      - "9850:9850"
     volumes:
       - ./nacos/logs/:/home/nacos/logs
       - ./nacos/conf/application.properties:/home/nacos/conf/application.properties
-    ports:
-      - "8848:8848"
-      - "9848:9848"
-      - "9849:9849"
-    depends_on:
-      - jiron-mysql
+    networks:
+      - jiron
+
   jiron-mysql:
+    image: ${DOCKER_REGISTRY}mysql:8.0
     container_name: jiron-mysql
-    image: mysql:5.7
-    build:
-      context: ./mysql
-    ports:
-      - "3306:3306"
-    volumes:
-      - ./mysql/conf:/etc/mysql/conf.d
-      - ./mysql/logs:/logs
-      - ./mysql/data:/var/lib/mysql
-    command: [
-          'mysqld',
-          '--innodb-buffer-pool-size=80M',
-          '--character-set-server=utf8mb4',
-          '--collation-server=utf8mb4_unicode_ci',
-          '--default-time-zone=+8:00',
-          '--lower-case-table-names=1'
-        ]
+    restart: unless-stopped
     environment:
-      MYSQL_DATABASE: 'ry-cloud'
-      MYSQL_ROOT_PASSWORD: password
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      TZ: Asia/Shanghai
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - ${DATA_PATH:-./data}/mysql_data:/var/lib/mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+08:00
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p\"$$MYSQL_ROOT_PASSWORD\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - jiron
+
   jiron-redis:
     container_name: jiron-redis
     image: redis
@@ -49,6 +79,9 @@ services:
       - ./redis/conf/redis.conf:/home/jiron/redis/redis.conf
       - ./redis/data:/data
     command: redis-server /home/jiron/redis/redis.conf
+    networks:
+      - jiron
+
   jiron-nginx:
     container_name: jiron-nginx
     image: nginx
@@ -65,33 +98,52 @@ services:
       - jiron-gateway
     links:
       - jiron-gateway
+    networks:
+      - jiron
+
   jiron-gateway:
     container_name: jiron-gateway
     build:
       context: jiron/gateway
       dockerfile: dockerfile
+    environment:
+      - NACOS_HOST=jiron-nacos
     ports:
-      - "8080:8080"
+      - "8081:8081"
     depends_on:
       - jiron-redis
     links:
       - jiron-redis
+    networks:
+      - jiron
+
   jiron-auth:
     container_name: jiron-auth
     build:
       context: jiron/auth
       dockerfile: dockerfile
+    environment:
+      - NACOS_HOST=jiron-nacos
     ports:
       - "9200:9200"
     depends_on:
       - jiron-redis
     links:
       - jiron-redis
+    networks:
+      - jiron
+
   jiron-modules-system:
     container_name: jiron-modules-system
     build:
       context: jiron/modules/system
       dockerfile: dockerfile
+    environment:
+      - MYSQL_HOST=${MYSQL_HOST}
+      - MYSQL_PORT=${MYSQL_PORT}
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
+      - MYSQL_USER=${MYSQL_USER}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
     ports:
       - "9201:9201"
     depends_on:
@@ -100,6 +152,9 @@ services:
     links:
       - jiron-redis
       - jiron-mysql
+    networks:
+      - jiron
+
   jiron-modules-gen:
     container_name: jiron-modules-gen
     build:
@@ -111,6 +166,9 @@ services:
       - jiron-mysql
     links:
       - jiron-mysql
+    networks:
+      - jiron
+
   jiron-modules-job:
     container_name: jiron-modules-job
     build:
@@ -122,6 +180,9 @@ services:
       - jiron-mysql
     links:
       - jiron-mysql
+    networks:
+      - jiron
+
   jiron-modules-file:
     container_name: jiron-modules-file
     build:
@@ -131,6 +192,9 @@ services:
       - "9300:9300"
     volumes:
     - ./jiron/uploadPath:/home/jiron/uploadPath
+    networks:
+      - jiron
+
   jiron-visual-monitor:
     container_name: jiron-visual-monitor
     build:
@@ -138,3 +202,10 @@ services:
       dockerfile: dockerfile
     ports:
       - "9100:9100"
+    networks:
+      - jiron
+
+networks:
+  jiron:
+    name: jiron
+    driver: bridge

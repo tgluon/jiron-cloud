@@ -35,7 +35,7 @@ CREATE TABLE `branch_table` (
   `gmt_modified` datetime(6) DEFAULT NULL,
   PRIMARY KEY (`branch_id`),
   KEY `idx_xid` (`xid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Records of branch_table
@@ -62,7 +62,7 @@ CREATE TABLE `global_table` (
   PRIMARY KEY (`xid`),
   KEY `idx_gmt_modified_status` (`gmt_modified`,`status`),
   KEY `idx_transaction_id` (`transaction_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Records of global_table
@@ -86,7 +86,7 @@ CREATE TABLE `lock_table` (
   `gmt_modified` datetime DEFAULT NULL,
   PRIMARY KEY (`row_key`),
   KEY `idx_branch_id` (`branch_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Records of lock_table
@@ -107,7 +107,7 @@ CREATE TABLE `undo_log` (
   `log_created` datetime(6) NOT NULL COMMENT 'create datetime',
   `log_modified` datetime(6) NOT NULL COMMENT 'modify datetime',
   UNIQUE KEY `ux_undo_log` (`xid`,`branch_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='AT transaction mode undo table';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='AT transaction mode undo table';
 
 -- ----------------------------
 -- Records of undo_log

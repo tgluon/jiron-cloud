@@ -23,29 +23,29 @@ SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS `config_info`;
 CREATE TABLE `config_info` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `data_id` varchar(255) COLLATE utf8mb3_bin NOT NULL COMMENT 'data_id',
-  `group_id` varchar(255) COLLATE utf8mb3_bin DEFAULT NULL,
-  `content` longtext COLLATE utf8mb3_bin NOT NULL COMMENT 'content',
-  `md5` varchar(32) COLLATE utf8mb3_bin DEFAULT NULL COMMENT 'md5',
+  `data_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'data_id',
+  `group_id` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `content` longtext COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'content',
+  `md5` varchar(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'md5',
   `gmt_create` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `gmt_modified` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '修改时间',
-  `src_user` text COLLATE utf8mb3_bin COMMENT 'source user',
-  `src_ip` varchar(50) COLLATE utf8mb3_bin DEFAULT NULL COMMENT 'source ip',
-  `app_name` varchar(128) COLLATE utf8mb3_bin DEFAULT NULL,
-  `tenant_id` varchar(128) COLLATE utf8mb3_bin DEFAULT '' COMMENT '租户字段',
-  `c_desc` varchar(256) COLLATE utf8mb3_bin DEFAULT NULL,
-  `c_use` varchar(64) COLLATE utf8mb3_bin DEFAULT NULL,
-  `effect` varchar(64) COLLATE utf8mb3_bin DEFAULT NULL,
-  `type` varchar(64) COLLATE utf8mb3_bin DEFAULT NULL,
-  `c_schema` text COLLATE utf8mb3_bin,
-  `encrypted_data_key` text COLLATE utf8mb3_bin COMMENT '秘钥',
+  `src_user` text COLLATE utf8mb4_unicode_ci COMMENT 'source user',
+  `src_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'source ip',
+  `app_name` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `tenant_id` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '租户字段',
+  `c_desc` varchar(256) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `c_use` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `effect` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `type` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `c_schema` text COLLATE utf8mb4_unicode_ci,
+  `encrypted_data_key` text COLLATE utf8mb4_unicode_ci COMMENT '秘钥',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_configinfo_datagrouptenant` (`data_id`,`group_id`,`tenant_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin COMMENT='config_info';
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='config_info';
 
 -- ----------------------------
 -- Records of config_info
--- ----------------------------
+
 BEGIN;
 INSERT INTO `config_info` VALUES (1, 'application-dev.yml', 'DEFAULT_GROUP', 'spring:\n  autoconfigure:\n    exclude: com.alibaba.druid.spring.boot.autoconfigure.DruidDataSourceAutoConfigure\n  mvc:\n    pathmatch:\n      matching-strategy: ant_path_matcher\n\n# feign 配置\nfeign:\n  sentinel:\n    enabled: true\n  okhttp:\n    enabled: true\n  httpclient:\n    enabled: false\n  client:\n    config:\n      default:\n        connectTimeout: 10000\n        readTimeout: 10000\n  compression:\n    request:\n      enabled: true\n      min-request-size: 8192\n    response:\n      enabled: true\n\n# 暴露监控端点\nmanagement:\n  endpoints:\n    web:\n      exposure:\n        include: \'*\'\n', '58dde4e3760499d3bac2d77a3a1e9018', '2020-05-20 12:00:00', '2023-12-04 08:08:23', 'nacos', '0:0:0:0:0:0:0:1', '', '', '通用配置', 'null', 'null', 'yaml', '', '');
 INSERT INTO `config_info` VALUES (2, 'jiron-gateway-dev.yml', 'DEFAULT_GROUP', 'spring:\n  redis:\n    host: 192.168.3.22\n    port: 6379\n    password: jiron@2023\n  cloud:\n    gateway:\n      discovery:\n        locator:\n          lowerCaseServiceId: true\n          enabled: true\n      routes:\n        # 认证中心\n        - id: jiron-auth\n          uri: lb://jiron-auth\n          predicates:\n            - Path=/auth/**\n          filters:\n            # 验证码处理\n            - CacheRequestFilter\n            - ValidateCodeFilter\n            - StripPrefix=1\n        # 代码生成\n        - id: jiron-gen\n          uri: lb://jiron-gen\n          predicates:\n            - Path=/code/**\n          filters:\n            - StripPrefix=1\n        # 定时任务\n        - id: jiron-job\n          uri: lb://jiron-job\n          predicates:\n            - Path=/schedule/**\n          filters:\n            - StripPrefix=1\n        # 系统模块\n        - id: jiron-system\n          uri: lb://jiron-system\n          predicates:\n            - Path=/system/**\n          filters:\n            - StripPrefix=1\n        # 文件服务\n        - id: jiron-file\n          uri: lb://jiron-file\n          predicates:\n            - Path=/file/**\n          filters:\n            - StripPrefix=1\n        # 实时计算\n        - id: jiron-dinky\n          uri: lb://jiron-dinky\n          predicates:\n            - Path=/dinky/**\n          filters:\n            - StripPrefix=1\n        # dolphinscheduler\n        - id: jiron-dolphinscheduler\n          uri: lb://jiron-dolphinscheduler\n          predicates:\n            - Path=/dolphinscheduler/**\n        # datavines\n        - id: jiron-datavines\n          uri: lb://jiron-datavines\n          predicates:\n            - Path=/datavines/**\n          filters:\n            - StripPrefix=1\n        # linkis-ps-publicservice\n        - id: linkis-ps-publicservice\n          uri: lb://linkis-ps-publicservice\n          predicates:\n            - Path=/api/rest_j/v1/microservice/**,/api/rest_j/v1/udf/**,/api/rest_j/v1/errorcode/**,/api/rest_j/v1/contextservice/**,/api/rest_j/v1/bml/**,/api/rest_j/v1/jobhistory/**\n        # linkis-cg-entrance\n        - id: linkis-cg-entrance\n          uri: lb://linkis-cg-entrance\n          predicates:\n            - Path=/api/rest_j/v1/user/**,/ws/**\n        # linkis-linkisManager\n        - id: linkis-linkisManager\n          uri: lb://linkis-linkisManager\n          predicates:\n            - Path=/api/rest_j/v1/linkisManager            \n        # metadata\n        - id: jiron-metadata\n          uri: lb://jiron-metadata\n          predicates:\n            - Path=/metadata/**\n          filters:\n            - StripPrefix=1\n\n\n# 安全配置\nsecurity:\n  # 验证码\n  captcha:\n    enabled: true\n    type: math\n  # 防止XSS攻击\n  xss:\n    enabled: false\n    excludeUrls:\n      - /system/notice\n  # 不校验白名单\n  ignore:\n    whites:\n      - /auth/logout\n      - /auth/login\n      - /auth/register\n      - /*/v2/api-docs\n      - /csrf\n      - /metadata/api/v1/system/config/jwks\n      - /metadata/api/v1/system/config/authorizer\n      - /metadata/api/v1/system/config/customUiThemePreference\n      - /metadata/api/v1/system/version\n      - /metadata/api/v1/system/config/auth\n\n  source:\n    inners:\n      - inner\n      - BML-AUTH', '8d2cb4111c99d20a06390ffd164606ca', '2020-05-14 14:17:55', '2024-08-20 02:31:54', NULL, '192.168.3.6', '', '', '网关模块', 'null', 'null', 'yaml', '', '');
@@ -67,16 +67,16 @@ COMMIT;
 DROP TABLE IF EXISTS `config_info_aggr`;
 CREATE TABLE `config_info_aggr` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `data_id` varchar(255) COLLATE utf8mb3_bin NOT NULL COMMENT 'data_id',
-  `group_id` varchar(255) COLLATE utf8mb3_bin NOT NULL COMMENT 'group_id',
-  `datum_id` varchar(255) COLLATE utf8mb3_bin NOT NULL COMMENT 'datum_id',
-  `content` longtext COLLATE utf8mb3_bin NOT NULL COMMENT '内容',
+  `data_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'data_id',
+  `group_id` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'group_id',
+  `datum_id` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'datum_id',
+  `content` longtext COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '内容',
   `gmt_modified` datetime NOT NULL COMMENT '修改时间',
-  `app_name` varchar(128) COLLATE utf8mb3_bin DEFAULT NULL,
-  `tenant_id` varchar(128) COLLATE utf8mb3_bin DEFAULT '' COMMENT '租户字段',
+  `app_name` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `tenant_id` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '租户字段',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_configinfoaggr_datagrouptenantdatum` (`data_id`,`group_id`,`tenant_id`,`datum_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin COMMENT='增加租户字段';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='增加租户字段';
 
 -- ----------------------------
 -- Records of config_info_aggr
@@ -90,21 +90,21 @@ COMMIT;
 DROP TABLE IF EXISTS `config_info_beta`;
 CREATE TABLE `config_info_beta` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `data_id` varchar(255) COLLATE utf8mb3_bin NOT NULL COMMENT 'data_id',
-  `group_id` varchar(128) COLLATE utf8mb3_bin NOT NULL COMMENT 'group_id',
-  `app_name` varchar(128) COLLATE utf8mb3_bin DEFAULT NULL COMMENT 'app_name',
-  `content` longtext COLLATE utf8mb3_bin NOT NULL COMMENT 'content',
-  `beta_ips` varchar(1024) COLLATE utf8mb3_bin DEFAULT NULL COMMENT 'betaIps',
-  `md5` varchar(32) COLLATE utf8mb3_bin DEFAULT NULL COMMENT 'md5',
+  `data_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'data_id',
+  `group_id` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'group_id',
+  `app_name` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'app_name',
+  `content` longtext COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'content',
+  `beta_ips` varchar(1024) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'betaIps',
+  `md5` varchar(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'md5',
   `gmt_create` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `gmt_modified` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '修改时间',
-  `src_user` text COLLATE utf8mb3_bin COMMENT 'source user',
-  `src_ip` varchar(50) COLLATE utf8mb3_bin DEFAULT NULL COMMENT 'source ip',
-  `tenant_id` varchar(128) COLLATE utf8mb3_bin DEFAULT '' COMMENT '租户字段',
-  `encrypted_data_key` text COLLATE utf8mb3_bin COMMENT '秘钥',
+  `src_user` text COLLATE utf8mb4_unicode_ci COMMENT 'source user',
+  `src_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'source ip',
+  `tenant_id` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '租户字段',
+  `encrypted_data_key` text COLLATE utf8mb4_unicode_ci COMMENT '秘钥',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_configinfobeta_datagrouptenant` (`data_id`,`group_id`,`tenant_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin COMMENT='config_info_beta';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='config_info_beta';
 
 -- ----------------------------
 -- Records of config_info_beta
@@ -118,20 +118,20 @@ COMMIT;
 DROP TABLE IF EXISTS `config_info_tag`;
 CREATE TABLE `config_info_tag` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `data_id` varchar(255) COLLATE utf8mb3_bin NOT NULL COMMENT 'data_id',
-  `group_id` varchar(128) COLLATE utf8mb3_bin NOT NULL COMMENT 'group_id',
-  `tenant_id` varchar(128) COLLATE utf8mb3_bin DEFAULT '' COMMENT 'tenant_id',
-  `tag_id` varchar(128) COLLATE utf8mb3_bin NOT NULL COMMENT 'tag_id',
-  `app_name` varchar(128) COLLATE utf8mb3_bin DEFAULT NULL COMMENT 'app_name',
-  `content` longtext COLLATE utf8mb3_bin NOT NULL COMMENT 'content',
-  `md5` varchar(32) COLLATE utf8mb3_bin DEFAULT NULL COMMENT 'md5',
+  `data_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'data_id',
+  `group_id` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'group_id',
+  `tenant_id` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT 'tenant_id',
+  `tag_id` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'tag_id',
+  `app_name` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'app_name',
+  `content` longtext COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'content',
+  `md5` varchar(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'md5',
   `gmt_create` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `gmt_modified` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '修改时间',
-  `src_user` text COLLATE utf8mb3_bin COMMENT 'source user',
-  `src_ip` varchar(50) COLLATE utf8mb3_bin DEFAULT NULL COMMENT 'source ip',
+  `src_user` text COLLATE utf8mb4_unicode_ci COMMENT 'source user',
+  `src_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'source ip',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_configinfotag_datagrouptenanttag` (`data_id`,`group_id`,`tenant_id`,`tag_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin COMMENT='config_info_tag';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='config_info_tag';
 
 -- ----------------------------
 -- Records of config_info_tag
@@ -145,16 +145,16 @@ COMMIT;
 DROP TABLE IF EXISTS `config_tags_relation`;
 CREATE TABLE `config_tags_relation` (
   `id` bigint NOT NULL COMMENT 'id',
-  `tag_name` varchar(128) COLLATE utf8mb3_bin NOT NULL COMMENT 'tag_name',
-  `tag_type` varchar(64) COLLATE utf8mb3_bin DEFAULT NULL COMMENT 'tag_type',
-  `data_id` varchar(255) COLLATE utf8mb3_bin NOT NULL COMMENT 'data_id',
-  `group_id` varchar(128) COLLATE utf8mb3_bin NOT NULL COMMENT 'group_id',
-  `tenant_id` varchar(128) COLLATE utf8mb3_bin DEFAULT '' COMMENT 'tenant_id',
+  `tag_name` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'tag_name',
+  `tag_type` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'tag_type',
+  `data_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'data_id',
+  `group_id` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'group_id',
+  `tenant_id` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT 'tenant_id',
   `nid` bigint NOT NULL AUTO_INCREMENT,
   PRIMARY KEY (`nid`),
   UNIQUE KEY `uk_configtagrelation_configidtag` (`id`,`tag_name`,`tag_type`),
   KEY `idx_tenant_id` (`tenant_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin COMMENT='config_tag_relation';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='config_tag_relation';
 
 -- ----------------------------
 -- Records of config_tags_relation
@@ -168,7 +168,7 @@ COMMIT;
 DROP TABLE IF EXISTS `group_capacity`;
 CREATE TABLE `group_capacity` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT '主键ID',
-  `group_id` varchar(128) COLLATE utf8mb3_bin NOT NULL DEFAULT '' COMMENT 'Group ID，空字符表示整个集群',
+  `group_id` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'Group ID，空字符表示整个集群',
   `quota` int unsigned NOT NULL DEFAULT '0' COMMENT '配额，0表示使用默认值',
   `usage` int unsigned NOT NULL DEFAULT '0' COMMENT '使用量',
   `max_size` int unsigned NOT NULL DEFAULT '0' COMMENT '单个配置大小上限，单位为字节，0表示使用默认值',
@@ -179,7 +179,7 @@ CREATE TABLE `group_capacity` (
   `gmt_modified` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '修改时间',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_group_id` (`group_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin COMMENT='集群、各Group容量信息表';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='集群、各Group容量信息表';
 
 -- ----------------------------
 -- Records of group_capacity
@@ -194,23 +194,23 @@ DROP TABLE IF EXISTS `his_config_info`;
 CREATE TABLE `his_config_info` (
   `id` bigint unsigned NOT NULL,
   `nid` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `data_id` varchar(255) COLLATE utf8mb3_bin NOT NULL,
-  `group_id` varchar(128) COLLATE utf8mb3_bin NOT NULL,
-  `app_name` varchar(128) COLLATE utf8mb3_bin DEFAULT NULL COMMENT 'app_name',
-  `content` longtext COLLATE utf8mb3_bin NOT NULL,
-  `md5` varchar(32) COLLATE utf8mb3_bin DEFAULT NULL,
+  `data_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `group_id` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `app_name` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'app_name',
+  `content` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `md5` varchar(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `gmt_create` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `gmt_modified` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `src_user` text COLLATE utf8mb3_bin,
-  `src_ip` varchar(50) COLLATE utf8mb3_bin DEFAULT NULL,
-  `op_type` char(10) COLLATE utf8mb3_bin DEFAULT NULL,
-  `tenant_id` varchar(128) COLLATE utf8mb3_bin DEFAULT '' COMMENT '租户字段',
-  `encrypted_data_key` text COLLATE utf8mb3_bin COMMENT '秘钥',
+  `src_user` text COLLATE utf8mb4_unicode_ci,
+  `src_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `op_type` char(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `tenant_id` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '租户字段',
+  `encrypted_data_key` text COLLATE utf8mb4_unicode_ci COMMENT '秘钥',
   PRIMARY KEY (`nid`),
   KEY `idx_gmt_create` (`gmt_create`),
   KEY `idx_gmt_modified` (`gmt_modified`),
   KEY `idx_did` (`data_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=57 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin COMMENT='多租户改造';
+) ENGINE=InnoDB AUTO_INCREMENT=57 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='多租户改造';
 
 -- ----------------------------
 -- Records of his_config_info
@@ -230,7 +230,7 @@ CREATE TABLE `permissions` (
   `resource` varchar(255) NOT NULL,
   `action` varchar(8) NOT NULL,
   UNIQUE KEY `uk_role_permission` (`role`,`resource`,`action`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Records of permissions
@@ -246,7 +246,7 @@ CREATE TABLE `roles` (
   `username` varchar(50) NOT NULL,
   `role` varchar(50) NOT NULL,
   UNIQUE KEY `idx_user_role` (`username`,`role`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Records of roles
@@ -261,7 +261,7 @@ COMMIT;
 DROP TABLE IF EXISTS `tenant_capacity`;
 CREATE TABLE `tenant_capacity` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT '主键ID',
-  `tenant_id` varchar(128) COLLATE utf8mb3_bin NOT NULL DEFAULT '' COMMENT 'Tenant ID',
+  `tenant_id` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'Tenant ID',
   `quota` int unsigned NOT NULL DEFAULT '0' COMMENT '配额，0表示使用默认值',
   `usage` int unsigned NOT NULL DEFAULT '0' COMMENT '使用量',
   `max_size` int unsigned NOT NULL DEFAULT '0' COMMENT '单个配置大小上限，单位为字节，0表示使用默认值',
@@ -272,7 +272,7 @@ CREATE TABLE `tenant_capacity` (
   `gmt_modified` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '修改时间',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_tenant_id` (`tenant_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin COMMENT='租户容量信息表';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='租户容量信息表';
 
 -- ----------------------------
 -- Records of tenant_capacity
@@ -286,17 +286,17 @@ COMMIT;
 DROP TABLE IF EXISTS `tenant_info`;
 CREATE TABLE `tenant_info` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `kp` varchar(128) COLLATE utf8mb3_bin NOT NULL COMMENT 'kp',
-  `tenant_id` varchar(128) COLLATE utf8mb3_bin DEFAULT '' COMMENT 'tenant_id',
-  `tenant_name` varchar(128) COLLATE utf8mb3_bin DEFAULT '' COMMENT 'tenant_name',
-  `tenant_desc` varchar(256) COLLATE utf8mb3_bin DEFAULT NULL COMMENT 'tenant_desc',
-  `create_source` varchar(32) COLLATE utf8mb3_bin DEFAULT NULL COMMENT 'create_source',
+  `kp` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'kp',
+  `tenant_id` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT 'tenant_id',
+  `tenant_name` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT 'tenant_name',
+  `tenant_desc` varchar(256) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'tenant_desc',
+  `create_source` varchar(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'create_source',
   `gmt_create` bigint NOT NULL COMMENT '创建时间',
   `gmt_modified` bigint NOT NULL COMMENT '修改时间',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_tenant_info_kptenantid` (`kp`,`tenant_id`),
   KEY `idx_tenant_id` (`tenant_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin COMMENT='tenant_info';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='tenant_info';
 
 -- ----------------------------
 -- Records of tenant_info
@@ -313,7 +313,7 @@ CREATE TABLE `users` (
   `password` varchar(500) NOT NULL,
   `enabled` tinyint(1) NOT NULL,
   PRIMARY KEY (`username`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Records of users

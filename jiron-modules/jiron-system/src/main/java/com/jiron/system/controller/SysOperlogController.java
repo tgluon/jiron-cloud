@@ -18,7 +18,7 @@ import com.jiron.common.log.annotation.Log;
 import com.jiron.common.log.enums.BusinessType;
 import com.jiron.common.security.annotation.InnerAuth;
 import com.jiron.common.security.annotation.RequiresPermissions;
-import com.jiron.system.api.domain.SysOperLog;
+import com.jiron.system.domain.SysOperLog;
 import com.jiron.system.service.ISysOperLogService;
 
 /**

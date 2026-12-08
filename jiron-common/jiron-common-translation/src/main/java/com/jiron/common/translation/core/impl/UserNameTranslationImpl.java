@@ -6,7 +6,7 @@ import com.jiron.common.core.exception.ServiceException;
 import com.jiron.common.core.utils.StringUtils;
 import com.jiron.common.translation.annotation.TranslationType;
 import com.jiron.common.translation.constant.TransConstant;
-import com.jiron.system.api.domain.SysUser;
+import com.jiron.system.domain.SysUser;
 import lombok.AllArgsConstructor;
 import com.jiron.common.translation.core.TranslationInterface;
 import com.jiron.system.api.RemoteUserService;

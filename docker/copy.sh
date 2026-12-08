@@ -19,23 +19,29 @@ cp -r ../jiron-ui/dist/** ./nginx/html/dist
 
 # copy jar
 echo "begin copy jiron-gateway "
+rm -rf ./jiron/gateway/jar/*
 cp ../jiron-gateway/target/jiron-gateway.jar ./jiron/gateway/jar
 
 echo "begin copy jiron-auth "
+rm -rf ./jiron/auth/jar/*
 cp ../jiron-auth/target/jiron-auth.jar ./jiron/auth/jar
 
 echo "begin copy jiron-visual "
+rm -rf ./jiron/visual/monitor/jar/*
 cp ../jiron-visual/jiron-monitor/target/jiron-visual-monitor.jar  ./jiron/visual/monitor/jar
 
 echo "begin copy jiron-modules-system "
 cp ../jiron-modules/jiron-system/target/jiron-modules-system.jar ./jiron/modules/system/jar
 
 echo "begin copy jiron-modules-file "
+rm -rf ./jiron/modules/file/jar/*
 cp ../jiron-modules/jiron-file/target/jiron-modules-file.jar ./jiron/modules/file/jar
 
 echo "begin copy jiron-modules-job "
+rm -rf ./jiron/modules/job/jar/*
 cp ../jiron-modules/jiron-job/target/jiron-modules-job.jar ./jiron/modules/job/jar
 
 echo "begin copy jiron-modules-gen "
+rm -rf ./jiron/modules/gen/jar/*
 cp ../jiron-modules/jiron-gen/target/jiron-modules-gen.jar ./jiron/modules/gen/jar
 

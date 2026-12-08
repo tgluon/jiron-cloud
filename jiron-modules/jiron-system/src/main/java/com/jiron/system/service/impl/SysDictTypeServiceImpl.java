@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import javax.annotation.PostConstruct;
+
+import com.jiron.system.domain.SysDictData;
+import com.jiron.system.domain.SysDictType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,8 +15,6 @@ import com.jiron.common.core.constant.UserConstants;
 import com.jiron.common.core.exception.ServiceException;
 import com.jiron.common.core.utils.StringUtils;
 import com.jiron.common.security.utils.DictUtils;
-import com.jiron.system.api.domain.SysDictData;
-import com.jiron.system.api.domain.SysDictType;
 import com.jiron.system.mapper.SysDictDataMapper;
 import com.jiron.system.mapper.SysDictTypeMapper;
 import com.jiron.system.service.ISysDictTypeService;

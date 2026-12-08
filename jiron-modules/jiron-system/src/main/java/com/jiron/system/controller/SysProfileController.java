@@ -21,8 +21,8 @@ import com.jiron.common.log.enums.BusinessType;
 import com.jiron.common.security.service.TokenService;
 import com.jiron.common.security.utils.SecurityUtils;
 import com.jiron.system.api.RemoteFileService;
-import com.jiron.system.api.domain.SysFile;
-import com.jiron.system.api.domain.SysUser;
+import com.jiron.system.domain.SysFile;
+import com.jiron.system.domain.SysUser;
 import com.jiron.system.api.model.LoginUser;
 import com.jiron.system.service.ISysUserService;
 

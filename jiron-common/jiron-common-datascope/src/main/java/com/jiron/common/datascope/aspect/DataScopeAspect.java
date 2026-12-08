@@ -13,8 +13,8 @@ import com.jiron.common.core.text.Convert;
 import com.jiron.common.core.utils.StringUtils;
 import com.jiron.common.core.web.domain.BaseEntity;
 import com.jiron.common.security.utils.SecurityUtils;
-import com.jiron.system.api.domain.SysRole;
-import com.jiron.system.api.domain.SysUser;
+import com.jiron.system.domain.SysRole;
+import com.jiron.system.domain.SysUser;
 import com.jiron.system.api.model.LoginUser;
 
 /**

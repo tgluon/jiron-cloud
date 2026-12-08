@@ -27,7 +27,7 @@ import com.jiron.common.log.enums.BusinessStatus;
 import com.jiron.common.log.filter.PropertyPreExcludeFilter;
 import com.jiron.common.log.service.AsyncLogService;
 import com.jiron.common.security.utils.SecurityUtils;
-import com.jiron.system.api.domain.SysOperLog;
+import com.jiron.system.domain.SysOperLog;
 
 /**
  * 操作日志记录处理

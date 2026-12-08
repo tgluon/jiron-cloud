@@ -7,7 +7,7 @@ import com.jiron.common.core.constant.SecurityConstants;
 import com.jiron.common.core.utils.StringUtils;
 import com.jiron.common.core.utils.ip.IpUtils;
 import com.jiron.system.api.RemoteLogService;
-import com.jiron.system.api.domain.SysLogininfor;
+import com.jiron.system.domain.SysLogininfor;
 
 /**
  * 记录日志方法

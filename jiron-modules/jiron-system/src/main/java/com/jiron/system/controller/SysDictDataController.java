@@ -3,6 +3,8 @@ package com.jiron.system.controller;
 import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
+
+import com.jiron.system.domain.SysDictData;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -22,7 +24,6 @@ import com.jiron.common.log.annotation.Log;
 import com.jiron.common.log.enums.BusinessType;
 import com.jiron.common.security.annotation.RequiresPermissions;
 import com.jiron.common.security.utils.SecurityUtils;
-import com.jiron.system.api.domain.SysDictData;
 import com.jiron.system.service.ISysDictDataService;
 import com.jiron.system.service.ISysDictTypeService;
 

@@ -2,7 +2,7 @@ package com.jiron.system.facada;
 
 import com.jiron.common.core.domain.R;
 import com.jiron.common.security.annotation.InnerAuth;
-import com.jiron.system.api.domain.SysUser;
+import com.jiron.system.domain.SysUser;
 import com.jiron.system.service.ISysUserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;

@@ -3,7 +3,7 @@ package com.jiron.system.service.impl;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.jiron.system.api.domain.SysLogininfor;
+import com.jiron.system.domain.SysLogininfor;
 import com.jiron.system.mapper.SysLogininforMapper;
 import com.jiron.system.service.ISysLogininforService;
 

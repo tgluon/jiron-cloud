@@ -1,0 +1,60 @@
+# 本地基础配置（可被Nacos远程配置覆盖）
+server:
+  port: 8081
+
+spring:
+  application:
+    name: jiron-system
+  profiles:
+    active: mysql
+  threads:
+    virtual:
+      enabled: true
+
+  # Spring Boot 2.7 的配置前缀是 spring.redis（spring.data.redis 是 3.x 才改的）
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    # 本机 Redis 未设 requirepass，默认留空；有密码时用 REDIS_PASSWORD 环境变量覆盖
+    #password: ${REDIS_PASSWORD:}
+    database: ${REDIS_DATABASE:7}
+    timeout: 2000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+        max-wait: -1ms
+  cloud:
+    nacos:
+      # 全局地址配置
+      server-addr: ${NACOS_HOST:127.0.0.1}:${NACOS_PORT:8848}
+      username: ${NACOS_USER:nacos}
+      password: ${NACOS_PASSWORD:nacos}
+      # 配置中心设置
+      config:
+        group: DEFAULT_GROUP
+        file-extension: yaml
+        username: ${NACOS_USER:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+      # 服务发现设置
+      discovery:
+        group: DEFAULT_GROUP
+        username: nacos
+        password: nacos
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  # Mapper XML 中使用了 SysDictData 等短类名，需扫描该包注册类型别名，否则报 Cannot find class
+  type-aliases-package: com.jiron.gen.domain
+  mapper-locations: classpath:/mapper/*Mapper.xml
+  configuration:
+    #    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    db-config:
+      where-strategy: not_empty
+      update-strategy: not_empty
+      insert-strategy: not_empty
+
+

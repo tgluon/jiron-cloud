@@ -20,7 +20,7 @@ import com.jiron.common.log.annotation.Log;
 import com.jiron.common.log.enums.BusinessType;
 import com.jiron.common.security.annotation.RequiresPermissions;
 import com.jiron.common.security.utils.SecurityUtils;
-import com.jiron.system.api.domain.SysDept;
+import com.jiron.system.domain.SysDept;
 import com.jiron.system.service.ISysDeptService;
 
 /**

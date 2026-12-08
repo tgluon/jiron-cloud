@@ -15,7 +15,7 @@ import com.jiron.common.core.utils.ip.IpUtils;
 import com.jiron.common.redis.service.RedisService;
 import com.jiron.common.security.utils.SecurityUtils;
 import com.jiron.system.api.RemoteUserService;
-import com.jiron.system.api.domain.SysUser;
+import com.jiron.system.domain.SysUser;
 import com.jiron.system.api.model.LoginUser;
 
 /**

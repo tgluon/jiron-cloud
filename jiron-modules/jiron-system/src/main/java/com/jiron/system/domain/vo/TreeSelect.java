@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.stream.Collectors;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.jiron.system.api.domain.SysDept;
+import com.jiron.system.domain.SysDept;
 import com.jiron.system.domain.SysMenu;
 
 /**

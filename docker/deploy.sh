@@ -25,12 +25,12 @@ port(){
 }
 
 # 启动基础环境（必须）
-base(){
+start_middleware(){
 	docker-compose up -d jiron-mysql jiron-redis jiron-nacos
 }
 
 # 启动程序模块（必须）
-modules(){
+start(){
 	docker-compose up -d jiron-nginx jiron-gateway jiron-auth jiron-modules-system
 }
 
@@ -49,11 +49,11 @@ case "$1" in
 "port")
 	port
 ;;
-"base")
-	base
+"start_middleware")
+	start_middleware
 ;;
-"modules")
-	modules
+"start")
+	start
 ;;
 "stop")
 	stop

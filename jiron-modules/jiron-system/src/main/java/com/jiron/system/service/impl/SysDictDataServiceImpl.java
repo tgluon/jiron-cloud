@@ -1,10 +1,11 @@
 package com.jiron.system.service.impl;
 
 import java.util.List;
+
+import com.jiron.system.domain.SysDictData;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.jiron.common.security.utils.DictUtils;
-import com.jiron.system.api.domain.SysDictData;
 import com.jiron.system.mapper.SysDictDataMapper;
 import com.jiron.system.service.ISysDictDataService;
 

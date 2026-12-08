@@ -6,7 +6,7 @@ MAINTAINER jiron
 # 挂载目录
 VOLUME /home/jiron
 # 创建目录
-RUN mkdir -p /home/jiron
+RUN mkdir -p /home/jiron/log
 # 指定路径
 WORKDIR /home/jiron
 # 复制jar文件到路径
